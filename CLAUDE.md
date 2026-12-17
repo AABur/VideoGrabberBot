@@ -20,7 +20,7 @@
 
 ## Development Workflow
 - **Creating Tests**: When creating tests for existing code, never modify the code itself
-- **New Feature Development**: First write the code, then run existing tests, fix issues if needed, and finally create tests for the new code
+- **New Features and Bug Fixes**: Test first. Write failing tests, commit them as `test: add failing tests for X`, then write code until they pass
 - **Code Refactoring**: Always run tests after changes to ensure the functionality remains intact
 - **Task-Driven Development**: For complex tasks, first create a TODO_*.md file with a step-by-step plan, then follow this plan working on each step sequentially
 - Run tests and linter after making significant changes to verify functionality
@@ -61,9 +61,9 @@ The linters work together - Ruff handles most formatting and basic linting, whil
 
 ## Testing Guidelines
 - **Testing Framework**: pytest with pytest-asyncio for async tests, pytest-mock for mocking
-- NEVER change code and tests simultaneously
+- NEVER change code and tests in the same commit
 - When adding tests for existing code, do not modify the code itself
-- When writing new code, run existing tests and create new tests afterward
+- When writing new code, write failing tests first, then the code that makes them pass
 - When refactoring code, always run existing tests to verify functionality
 - Maintain minimum test coverage of 85%
 - All testing related documentation and guidelines are maintained in CONTRIBUTING.md
@@ -92,7 +92,7 @@ This section contains rules and guidelines for working with Claude on this proje
 
 ### Working Agreement
 
-- Change one axis at a time: either code or tests — never both in the same step
+- Change one axis at a time: the failing tests first, then the code — never both in the same step
 - Tests mirror modules: one module → one test file to keep navigation simple
 - Do not alter unrelated code to satisfy tests; document behavioral changes
 - Discuss and plan any refactor that intentionally breaks tests before implementation
@@ -100,8 +100,8 @@ This section contains rules and guidelines for working with Claude on this proje
 ### CRITICAL RULES (VIOLATION = WORK STOPPAGE)
 
 1. **PROHIBITION ON SIMULTANEOUS CHANGES**:
-   - NEVER change code and tests in the same commit/session
-   - If code breaks tests - STOP and ask for permission
+   - NEVER change code and tests in the same commit
+   - If new code breaks existing tests, fix the code, not the tests
    - Maximum one axis of changes at a time
 
 2. **PROHIBITION ON AUTONOMOUS ACTIONS**:
@@ -110,9 +110,8 @@ This section contains rules and guidelines for working with Claude on this proje
    - NEVER make production changes without coordination
 
 3. **MANDATORY STOPS**:
-   - On any code/test conflict - STOP
-   - When needing to change tests - ask permission BEFORE any modifications
-   - When tests fail due to code - mark XFAIL, do NOT fix
+   - When an existing test must change - ask permission BEFORE modifying it
+   - NEVER mark a failing test XFAIL to get past it
 
 ### Project-Specific Rules
 
